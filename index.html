@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Captcha Game</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/chessboardjs@1.0.0/dist/chessboard-1.0.0.min.css">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.3/css/all.css" integrity="sha384-SZXxX4whJ79/gErwcOYf+zWLeJdY/qpuqC4cAa9rOGUstPomtqpuNWT9wdPEn2fk" crossorigin="anonymous">
+</head>
+<body>
+
+<div class="captcha-card" id="captchaCard">
+  <h2>🎂 Birthday Challenge 🎂</h2>
+  <p>Prove you are not a robot by completing the levels!</p>
+
+  <!-- Level 1: Checkbox -->
+  <div id="level1">
+    <div class="captcha-checkbox" id="checkboxDiv">
+      <input type="checkbox" id="captchaCheck">
+      <label for="captchaCheck">I'm not a robot</label>
+    </div>
+    <button onclick="checkLevel1()">Next</button>
+    <p id="msg1"></p>
+  </div>
+
+  <!-- Level 2: CAPTCHA -->
+  <div id="level2" class="hidden">
+    <p>Enter the CAPTCHA code:</p>
+    <div id="captcha-container">
+      <div id="user-input" class="inline">
+        <input type="text" id="submit" placeholder="Captcha code" />
+      </div>
+      <div class="inline captcha-refresh" onclick="generate()">
+        <i class="fas fa-sync"></i>
+      </div>
+      <div id="image" class="inline" selectable="False"></div>
+    </div>
+    <input type="submit" id="btn" onclick="checkLevel2()" value="Verify" />
+    <p id="msg2"></p>
+  </div>
+
+  <!-- Level 3: Click the Cookie -->
+  <div id="level3" class="hidden">
+    <p>Click the cookie 🍪</p>
+    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 20px 0;">
+      <button class="emoji-btn" onclick="checkLevel3('🐶')" style="font-size: 40px; padding: 15px 20px; border: 2px solid #ddd; border-radius: 8px; background: white; cursor: pointer;">🐶</button>
+      <button class="emoji-btn" onclick="checkLevel3('🍪')" style="font-size: 40px; padding: 15px 20px; border: 2px solid #ddd; border-radius: 8px; background: white; cursor: pointer;">🍪</button>
+      <button class="emoji-btn" onclick="checkLevel3('🐱')" style="font-size: 40px; padding: 15px 20px; border: 2px solid #ddd; border-radius: 8px; background: white; cursor: pointer;">🐱</button>
+    </div>
+    <p id="msg3"></p>
+  </div>
+
+  <!-- Level 4: Pick the Cats -->
+  <div id="level4" class="hidden">
+    <p>Click all the cats 🐱</p>
+    <div id="catsContainer" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 20px 0;"></div>
+    <p id="msg4"></p>
+  </div>
+
+  <!-- Level 5: Type Backwards -->
+  <div id="level5" class="hidden">
+    <p id="wordPrompt"></p>
+    <input type="text" id="backwardsInput" placeholder="Type here..." style="padding: 10px; border: 2px solid #ddd; border-radius: 6px; font-size: 16px; width: 100%; margin: 10px 0; box-sizing: border-box; display: none;">
+    <button onclick="checkLevel5()" id="verifyBtn5" style="display: none;">Verify</button>
+    <p id="msg5"></p>
+  </div>
+
+  <!-- Level 6: Chess -->
+  <div id="level6" class="hidden">
+    <p>Final Level: Chess Challenge</p>
+    <p style="font-size: 14px; color: #666; margin-bottom: 15px;">Beat the AI below or play on Chess.com</p>
+    <div id="board" style="width: 350px; height: 350px; margin: 0 auto;"></div>
+    <div style="margin-top: 20px;">
+      <a href="https://www.chess.com/play/computer" target="_blank" style="display: inline-block; padding: 10px 20px; background: #28a745; color: white; text-decoration: none; border-radius: 6px; font-size: 14px; margin-bottom: 15px;">
+        🎮 Play on Chess.com
+      </a>
+    </div>
+    <div style="margin-top: 20px; padding: 15px; background: #fff3cd; border: 2px solid #ffc107; border-radius: 8px;">
+      <p style="font-size: 14px; margin-bottom: 10px;"><strong>Complete the game:</strong></p>
+      <input type="text" id="finalCode" placeholder="Type code" style="padding: 10px; border: 2px solid #667eea; border-radius: 6px; font-size: 16px; width: 100%; text-align: center; text-transform: lowercase;" autocomplete="off">
+      <button onclick="checkFinalCode()" style="margin-top: 10px; padding: 10px 25px; background: #667eea; color: white; border: none; border-radius: 6px; font-size: 16px; cursor: pointer; width: 100%;">
+        Complete Game
+      </button>
+      <div id="finalCodeResult" style="margin-top: 10px; min-height: 20px; text-align: center; font-weight: bold;"></div>
+      <p style="margin-top: 15px; font-size: 14px; color: #666; text-align: center;">
+        📱 <strong>Send Omer a text to win!</strong>
+      </p>
+    </div>
+    <p id="chessStatus" style="text-align: center; margin-top: 15px; font-size: 14px;"></p>
+  </div>
+
+  <!-- Completion Screen -->
+  <div id="completion" class="hidden">
+    <h2>🎉🎉🎉</h2>
+    <h3>Congratulations! You've completed the game!</h3>
+    <div style="font-size: 60px; margin: 30px 0;">🎂🎈🎊</div>
+    <p style="font-size: 18px; margin-top: 20px;">
+      <strong>Happy Birthday Dad! 🎂</strong>
+    </p>
+    <div style="margin-top: 30px;">
+      <img id="birthdayCertificate" src="birthday-certificate.png" alt="Birthday Certificate" style="max-width: 100%; height: auto; border: 2px solid #ddd; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.2);">
+    </div>
+  </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chess.js@0.13.4/dist/chess.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chessboardjs@1.0.0/dist/chessboard-1.0.0.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

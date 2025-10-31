@@ -1,0 +1,159 @@
+body {
+  height: 100vh;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f0f0f0;
+  font-family: Arial, sans-serif;
+}
+
+.captcha-card {
+  background: #fff;
+  padding: 30px 40px;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  text-align: center;
+  width: 400px;
+  max-width: 90vw;
+  box-sizing: border-box;
+}
+
+.captcha-checkbox {
+  display: flex;
+  align-items: center;
+  justify-content: left;
+  margin: 20px 0;
+  cursor: pointer;
+}
+
+.captcha-checkbox input {
+  width: 20px;
+  height: 20px;
+  margin-right: 10px;
+}
+
+button {
+  background: #4285F4;
+  color: #fff;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+button:hover {
+  background: #357ae8;
+}
+
+input[type="text"],
+input[type="number"] {
+  padding: 10px;
+  border: 2px solid #ddd;
+  border-radius: 6px;
+  font-size: 16px;
+  margin: 10px 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+input[type="number"] {
+  width: 200px;
+}
+
+/* CAPTCHA Styles */
+#captcha-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 20px 0;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+#image {
+  margin-top: 10px;
+  box-shadow: 5px 5px 5px 5px gray;
+  width: 60px;
+  padding: 20px;
+  font-weight: 400;
+  padding-bottom: 0px;
+  height: 40px;
+  user-select: none;
+  text-decoration: line-through;
+  font-style: italic;
+  font-size: x-large;
+  border: red 2px solid;
+  margin-left: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#user-input {
+  box-shadow: 5px 5px 5px 5px gray;
+  width: auto;
+  margin-right: 10px;
+  padding: 10px;
+  padding-bottom: 0px;
+  height: 40px;
+  border: red 0px solid;
+}
+
+.inline {
+  display: inline-block;
+}
+
+.captcha-refresh {
+  cursor: pointer;
+  font-size: 20px;
+  color: #4285F4;
+  padding: 5px;
+  transition: transform 0.3s;
+}
+
+.captcha-refresh:hover {
+  transform: rotate(180deg);
+}
+
+#btn {
+  box-shadow: 5px 5px 5px grey;
+  color: white;
+  margin: 10px;
+  background-color: #4285F4;
+}
+
+.hidden {
+  display: none;
+}
+
+#msg1, #msg2 {
+  margin-top: 15px;
+  font-weight: bold;
+  min-height: 20px;
+}
+
+#finalCodeResult {
+  font-weight: bold;
+}
+
+#chessStatus {
+  color: #666;
+}
+
+#board {
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+
+.confetti {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+}
